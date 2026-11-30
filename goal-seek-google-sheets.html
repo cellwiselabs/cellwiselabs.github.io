@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use Goal Seek in Google Sheets · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/goal-seek-google-sheets.html">
+  <meta name="description" content="Google Sheets has no built-in Goal Seek. Three ways to work backward from a target in Sheets, with break-even price and loan examples.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to use Goal Seek in Google Sheets">
+  <meta property="og:description" content="Google Sheets has no built-in Goal Seek. Three ways to work backward from a target in Sheets, with break-even price and loan examples.">
+  <meta property="og:url" content="https://cellwiselabs.com/goal-seek-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to use Goal Seek in Google Sheets", "description": "Google Sheets has no built-in Goal Seek. Three ways to work backward from a target in Sheets, with break-even price and loan examples.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/goal-seek-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Goal Seek</p>
+      <h1>How to use Goal Seek in Google Sheets</h1>
+      <p class="meta">Updated November 30, 2026 · 5-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> Google Sheets doesn’t have Excel’s Goal Seek built in. For simple models you can solve the equation yourself with a formula. For anything else, a Goal Seek add-on tries values for you until the result hits your target.</p></div>
+
+      <p>Goal Seek answers a backwards question: you know the result you want, and you need the input that gets you there. What price lets you break even? What loan can you afford for $1,500 a month? Here’s a small pricing model. At $25 a unit, it loses $1,600 a month:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Price per unit</td><td class="n">$25.00</td></tr><tr><th>2</th><td>Units sold per month</td><td class="n">400</td></tr><tr><th>3</th><td>Cost per unit</td><td class="n">$9.00</td></tr><tr><th>4</th><td>Fixed costs per month</td><td class="n">$8,000.00</td></tr><tr><th>5</th><td>Revenue</td><td class="f">=B1*B2</td></tr><tr><th>6</th><td>Total costs</td><td class="f">=B3*B2+B4</td></tr><tr><th>7</th><td>Profit</td><td class="f">=B5-B6</td></tr></table></div>
+      <p>Revenue is $10,000, total costs are $11,600, so profit in B7 is −$1,600. What price makes profit exactly zero?</p>
+
+      <h2>Way 1: solve it with a formula</h2>
+      <p>Profit is <i>price × units − cost per unit × units − fixed costs</i>. Set that to zero and rearrange, and you get <i>price = cost per unit + fixed costs ÷ units</i>. In a spare cell:</p>
+      <code class="formula">=B3 + B4/B2</code>
+      <p>That gives <b>$29.00</b>. This is the most exact method, but only when you can rearrange the math, and most real models have too many steps for that.</p>
+      <p>Loans are a special case, because Google Sheets already has functions that work backward. To find the loan amount that gives a $1,500 payment at 6.5% over 30 years, use <code>=PV(6.5%/12, 30*12, -1500)</code>, which returns about $237,316. <code>RATE</code> and <code>NPER</code> work the same way for the interest rate and the number of payments.</p>
+
+      <h2>Way 2: trial and error</h2>
+      <p>Type a price into B1, look at B7, and adjust. $30 gives +$400, $28 gives −$400, so the answer is between them. It works, but it’s slow, and landing on an exact decimal can take a dozen tries.</p>
+
+      <h2>Way 3: Goal Seek with What-If Studio</h2>
+      <p>What-If Studio (our add-on) does the trial and error for you. It tries values in your input cell, lets Google Sheets recalculate, and closes in on the answer, usually within a few seconds.</p>
+      <ol>
+        <li>Choose <i>Extensions → What-If Studio → Open What-If Studio</i>. Goal Seek is the first tab.</li>
+        <li><b>Set cell:</b> <code>B7</code>, the formula you want to control.</li>
+        <li><b>To value:</b> <code>0</code>.</li>
+        <li><b>By changing cell:</b> <code>B1</code>, the price.</li>
+        <li>Click <b>Solve</b>. B1 changes to <b>$29.00</b> and B7 shows $0.00. Click <b>Undo</b> to put $25 back.</li>
+      </ol>
+      <figure>
+        <img src="img/goal-seek.jpg" width="1200" height="750" alt="Goal Seek in Google Sheets with the What-If Studio sidebar, solving for the loan amount that gives a $1,500 monthly payment">
+        <figcaption>Goal Seek finding the loan amount for a $1,500 monthly payment.</figcaption>
+      </figure>
+      <p>Change <b>To value</b> to <code>2000</code> and solve again, and you get <b>$34.00</b>, the price for $2,000 a month in profit. With the price at $34, change <b>By changing cell</b> to <code>B2</code> and set the target back to 0 to find the break-even volume: 320 units a month.</p>
+      <p>To try it in your own spreadsheet, choose <i>Extensions → What-If Studio → More examples → Break-even price</i>. It adds this model and fills in the sidebar.</p>
+
+      <h2>Tips when Goal Seek can’t find an answer</h2>
+      <ul>
+        <li><b>The set cell must be a formula</b> that depends on the changing cell, directly or through other cells.</li>
+        <li><b>The changing cell must hold a plain number</b>, not a formula.</li>
+        <li><b>Some targets are impossible.</b> On a $300,000, 30-year loan at 6.5%, no number of years brings the payment below the interest alone (about $1,625 a month). Goal Seek tells you when it can’t reach the target and leaves your cell as it was.</li>
+        <li><b>Start near a sensible value.</b> If a formula has more than one answer, Goal Seek usually finds the one nearest your starting value.</li>
+      </ul>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Does Google Sheets have Goal Seek?</summary>
+        <p>Not built in. Excel has it under What-If Analysis, but in Google Sheets you need a formula you rearrange yourself, trial and error, or an add-on.</p>
+      </details>
+      <details>
+        <summary>Is What-If Studio’s Goal Seek free?</summary>
+        <p>Yes. Goal Seek is free with no usage limit. Pro adds bigger data tables, two-variable tables and Scenarios.</p>
+      </details>
+      <details>
+        <summary>Can Goal Seek change more than one cell?</summary>
+        <p>No. Goal Seek changes one input to hit one target, the same as in Excel. To compare several inputs at once, use a two-variable data table or Scenarios.</p>
+      </details>
+      <details>
+        <summary>Does it work when the cells are on different sheets?</summary>
+        <p>Yes. Use the Use selection buttons, and the sidebar fills in references with the sheet name, like 'Model'!B4.</p>
+      </details>
+      <details>
+        <summary>Is my spreadsheet data sent anywhere?</summary>
+        <p>No. What-If Studio runs inside Google and can only access the spreadsheet you open it in. Nothing from your sheet is sent to us. See the <a href="privacy.html">privacy policy</a>.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="data-table-google-sheets.html">How to make a data table in Google Sheets<span>One- and two-variable tables, like Excel’s What-If Data Table.</span></a></li>
+        <li><a href="scenarios-google-sheets.html">Scenario Manager in Google Sheets<span>Compare best, expected and worst cases side by side.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>

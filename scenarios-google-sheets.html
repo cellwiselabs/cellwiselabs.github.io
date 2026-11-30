@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario Manager in Google Sheets: Best, Expected and Worst Cases · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/scenarios-google-sheets.html">
+  <meta name="description" content="Google Sheets has no Scenario Manager like Excel. Compare best, expected and worst cases with an INDEX/MATCH switch, or save scenarios with What-If Studio.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Scenario Manager in Google Sheets: compare best, expected and worst cases">
+  <meta property="og:description" content="Google Sheets has no Scenario Manager like Excel. Compare best, expected and worst cases with an INDEX/MATCH switch, or save scenarios with What-If Studio.">
+  <meta property="og:url" content="https://cellwiselabs.com/scenarios-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Scenario Manager in Google Sheets: compare best, expected and worst cases", "description": "Google Sheets has no Scenario Manager like Excel. Compare best, expected and worst cases with an INDEX/MATCH switch, or save scenarios with What-If Studio.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/scenarios-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Scenarios</p>
+      <h1>Scenario Manager in Google Sheets: compare best, expected and worst cases</h1>
+      <p class="meta">Updated November 30, 2026 · 5-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> Google Sheets has no Scenario Manager like Excel’s. You can build a scenario switch with <code>INDEX</code> and <code>MATCH</code> (method 1), or save named scenarios and compare them side by side with an add-on (method 2).</p></div>
+
+      <p>Scenarios let you keep several sets of inputs, such as a best case, an expected case and a worst case, and flip your whole model between them. Here’s a small monthly business budget:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Customers per month</td><td class="n">120</td></tr><tr><th>2</th><td>Average sale</td><td class="n">$85.00</td></tr><tr><th>3</th><td>Cost of goods (% of sales)</td><td class="n">35%</td></tr><tr><th>4</th><td>Overhead per month</td><td class="n">$4,500.00</td></tr><tr><th>5</th><td>Marketing per month</td><td class="n">$800.00</td></tr><tr><th>6</th><td></td><td></td></tr><tr><th>7</th><td>Revenue</td><td class="f">=B1*B2</td></tr><tr><th>8</th><td>Gross profit</td><td class="f">=B7*(1-B3)</td></tr><tr><th>9</th><td>Net profit</td><td class="f">=B8-B4-B5</td></tr><tr><th>10</th><td>Profit margin</td><td class="f">=IF(B7=0, 0, B9/B7)</td></tr></table></div>
+      <p>With these inputs, net profit in B9 is $1,330 a month, a 13% margin. These are the three cases we want to compare:</p>
+<div class="scroll"><table class="sheet cases">
+<tr><th></th><th>Expected</th><th>Best case</th><th>Worst case</th></tr>
+<tr><th>Customers per month</th><td class="n">120</td><td class="n">160</td><td class="n">80</td></tr>
+<tr><th>Average sale</th><td class="n">$85</td><td class="n">$95</td><td class="n">$75</td></tr>
+<tr><th>Cost of goods</th><td class="n">35%</td><td class="n">32%</td><td class="n">40%</td></tr>
+<tr><th>Overhead</th><td class="n">$4,500</td><td class="n">$4,500</td><td class="n">$4,800</td></tr>
+<tr><th>Marketing</th><td class="n">$800</td><td class="n">$1,000</td><td class="n">$800</td></tr>
+<tr><th>Net profit</th><td class="n"><b>$1,330</b></td><td class="n"><b>$4,836</b></td><td class="n"><b>−$2,000</b></td></tr>
+</table></div>
+
+      <h2>Method 1: a scenario switch with INDEX and MATCH (no add-on)</h2>
+      <ol>
+        <li>Add a sheet named <code>Scenarios</code>. Put the scenario names across B1:D1 (Expected, Best case, Worst case), and each scenario’s five input values down rows 2 to 6, in the same order as B1:B5 in your model.</li>
+        <li>In the model, pick a spare cell for the switch, say B12. Add a dropdown with <i>Insert → Dropdown</i> and give it the three scenario names.</li>
+        <li>Replace each input with a formula that looks up the chosen scenario. In B1:
+          <code class="formula">=INDEX(Scenarios!B2:D2, MATCH($B$12, Scenarios!$B$1:$D$1, 0))</code></li>
+        <li>Fill B1 down to B5. Each row reads its own line from the Scenarios sheet.</li>
+      </ol>
+      <p>Pick “Best case” in B12 and net profit jumps to $4,836; pick “Worst case” and it drops to −$2,000.</p>
+      <p><b>The catch:</b> your inputs are now formulas, so you can’t just type a new number into B1 without breaking the switch. Adding a scenario means widening every range, and seeing all the results side by side means building another table or copying the model.</p>
+
+      <h2>Method 2: Scenarios with What-If Studio (Pro)</h2>
+      <p>What-If Studio (our add-on) works like Excel’s Scenario Manager. Your inputs stay ordinary numbers, and the add-on remembers each set of values for you.</p>
+      <ol>
+        <li>Choose <i>Extensions → What-If Studio → Open What-If Studio</i> and click the <b>Scenarios</b> tab.</li>
+        <li>Select your input cells (B1:B5) and click <b>Use selection</b> next to <b>Changing cells</b>.</li>
+        <li>Type a name such as <i>Expected</i> and click <b>Save current values</b>.</li>
+        <li>Change the inputs to your best case, name it <i>Best case</i> and save again. Do the same for the worst case.</li>
+        <li>Click <b>Show</b> next to any scenario to put its values back into the model.</li>
+        <li>Under <b>Compare scenarios</b>, select your result cells (B7:B10) and click <b>Create summary sheet</b>. You get a new sheet with every scenario’s inputs and results side by side, and your model goes back to its current values.</li>
+      </ol>
+      <figure>
+        <img src="img/scenarios.jpg" width="1200" height="750" alt="A Scenario Summary sheet in Google Sheets comparing saved scenarios side by side, created with What-If Studio">
+        <figcaption>A summary sheet comparing saved scenarios side by side.</figcaption>
+      </figure>
+      <p>Scenarios are saved inside the spreadsheet, so they travel with the file when you share or copy it.</p>
+      <p><b>See it first, even on the free plan:</b> choose <i>Extensions → What-If Studio → More examples → Business budget</i>. It adds this budget with Expected, Best case and Worst case already saved, and you can click <b>Show</b> to switch between them. Saving your own scenarios and building summary sheets are part of Pro.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Does Google Sheets have a Scenario Manager?</summary>
+        <p>No. Excel has Scenario Manager under What-If Analysis; Google Sheets doesn’t. You can build a switch with INDEX and MATCH, or use an add-on.</p>
+      </details>
+      <details>
+        <summary>Where are my scenarios stored?</summary>
+        <p>Inside the spreadsheet itself, so they stay with the file. What-If Studio can only access the spreadsheet you open it in, and nothing is sent to us.</p>
+      </details>
+      <details>
+        <summary>How many scenarios can I save?</summary>
+        <p>Up to 50 scenarios per spreadsheet, each with up to 64 changing cells.</p>
+      </details>
+      <details>
+        <summary>Can a scenario change cells on more than one sheet?</summary>
+        <p>Yes. Changing cells can be on any sheet in the same spreadsheet; separate them with commas, like B1:B5, 'Costs'!C2.</p>
+      </details>
+      <details>
+        <summary>What’s the difference between Scenarios and a data table?</summary>
+        <p>A data table shows one or two inputs across many values at once. Scenarios save whole sets of inputs, as many cells as you like, and switch between them.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="data-table-google-sheets.html">How to make a data table in Google Sheets<span>One- and two-variable tables, like Excel’s What-If Data Table.</span></a></li>
+        <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Make a Data Table in Google Sheets (Like Excel) · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/data-table-google-sheets.html">
+  <meta name="description" content="Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to make a data table in Google Sheets">
+  <meta property="og:description" content="Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.">
+  <meta property="og:url" content="https://cellwiselabs.com/data-table-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a data table in Google Sheets", "description": "Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/data-table-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Data tables</p>
+      <h1>How to make a data table in Google Sheets</h1>
+      <p class="meta">Updated November 30, 2026 · 6-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> Google Sheets has no Data Table command like Excel’s <i>What-If Analysis → Data Table</i>. If your whole calculation fits in one formula, you can copy that formula across a grid (method 1). If it spans several cells, use an add-on that plugs each value into your model for you (method 2).</p></div>
+
+      <p>A data table shows how a result changes when you change one or two inputs, for example your monthly loan payment at seven different interest rates, or at every combination of rate and loan length. Here’s the model used in both methods below:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Loan amount</td><td class="n">$300,000.00</td></tr><tr><th>2</th><td>Annual rate</td><td class="n">6.50%</td></tr><tr><th>3</th><td>Years</td><td class="n">30</td></tr><tr><th>4</th><td>Monthly payment</td><td class="f">=PMT(B2/12, B3*12, -B1)</td></tr><tr><th>5</th><td>Total interest</td><td class="f">=B4*B3*12-B1</td></tr></table></div>
+      <p>At 6.5% for 30 years, the payment in B4 is $1,896.20. Now let’s see it at other rates.</p>
+
+      <h2>Method 1: copy the formula for each input (no add-on)</h2>
+      <h3>One variable: payment at each rate</h3>
+      <ol>
+        <li>Type the rates you want to test down a column, for example 5%, 5.5%, 6%, 6.5%, 7%, 7.5% and 8% in A10:A16.</li>
+        <li>In B10, write the payment formula again, but point it at the rate in column A instead of B2:
+          <code class="formula">=PMT(A10/12, $B$3*12, -$B$1)</code></li>
+        <li>Fill B10 down to B16. The <code>$</code> signs keep the years and loan amount fixed while the rate changes row by row.</li>
+      </ol>
+      <p>B10 shows $1,610.46 at 5%, and B16 shows $2,201.29 at 8%.</p>
+
+      <h3>Two variables: payment by rate and loan length</h3>
+      <ol>
+        <li>Put the loan lengths across a row (15, 20, 25 and 30 years in F9:I9) and the rates down a column (5% to 7% in E10:E14).</li>
+        <li>In F10, enter:
+          <code class="formula">=PMT($E10/12, F$9*12, -$B$1)</code></li>
+        <li>Fill it right to column I, then down to row 14. <code>$E10</code> always reads the rate from column E, and <code>F$9</code> always reads the years from row 9.</li>
+      </ol>
+      <p>F10 (5%, 15 years) shows $2,372.38, and I14 (7%, 30 years) shows $1,995.91.</p>
+
+      <h3>Where this method stops working</h3>
+      <p>It only works when the result you care about is one formula you can rewrite. Real models usually chain several cells: a payment feeds a budget, the budget feeds a cash-flow line, and so on. To copy that into a table, you’d have to rebuild the whole chain inside every cell of the table and keep every copy in sync when the model changes. Excel’s Data Table avoids this by putting each test value into your real input cell, recalculating, and reading the real result. That’s what method 2 does in Google Sheets.</p>
+
+      <h2>Method 2: an Excel-style data table with What-If Studio</h2>
+      <p>What-If Studio is an add-on for Google Sheets (made by us) that builds data tables the way Excel does, using your model exactly as it is. The layout follows Excel’s rules:</p>
+      <ul>
+        <li><b>One variable, values down a column:</b> the input values go down the first column, and the formula cells you want to watch go across the top row, starting one column to the right.</li>
+        <li><b>Two variables:</b> the formula goes in the top-left corner, one set of input values across the top row, and the other down the first column.</li>
+      </ul>
+      <figure>
+        <img src="img/data-tables.jpg" width="1200" height="750" alt="A two-variable data table in Google Sheets showing monthly payment by interest rate and loan length, with the What-If Studio sidebar open">
+        <figcaption>A two-variable data table: payment by rate (down) and loan length (across).</figcaption>
+      </figure>
+
+      <h3>One-variable table</h3>
+      <ol>
+        <li>Set up the table: <code>Rate</code> in A9, <code>=B4</code> in B9 (payment) and <code>=B5</code> in C9 (total interest), and the rates in A10:A16.</li>
+        <li>Choose <i>Extensions → What-If Studio → Open What-If Studio</i> and click the <b>Data Table</b> tab.</li>
+        <li>Select A9:C16 and click <b>Use selection</b> next to <b>Table range</b>.</li>
+        <li>Enter <code>B2</code> as the <b>Column input cell</b>, because the values down the side are rates. Leave Row input cell empty.</li>
+        <li>Click <b>Create table</b>. Every row fills in with that rate’s payment and total interest, and B2 goes back to 6.5% afterward.</li>
+      </ol>
+
+      <h3>Two-variable table (Pro)</h3>
+      <ol>
+        <li>Put <code>=B4</code> in E9, the years across F9:I9 and the rates down E10:E14.</li>
+        <li>Set <b>Table range</b> to E9:I14, <b>Row input cell</b> to <code>B3</code> (years) and <b>Column input cell</b> to <code>B2</code> (rate).</li>
+        <li>Click <b>Create table</b>.</li>
+      </ol>
+      <p>Results are saved as plain values, so a big table won’t slow your spreadsheet down. After you change the model, click <b>Refresh</b> next to the table in the sidebar, or choose <i>Extensions → What-If Studio → Refresh all data tables</i>.</p>
+      <p><b>Want to try it without setting anything up?</b> Choose <i>Extensions → What-If Studio → Insert example sheet</i>. It adds this exact loan model and fills in the sidebar for you. <i>More examples → Savings growth</i> adds a savings model with a balance-by-years table.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Does Google Sheets have a data table feature?</summary>
+        <p>Not the what-if kind. Excel has Data Table under What-If Analysis, but Google Sheets has no What-If Analysis menu. You can copy a formula across a grid (method 1 above) or use an add-on such as What-If Studio.</p>
+      </details>
+      <details>
+        <summary>Isn’t “Convert to table” in Google Sheets the same thing?</summary>
+        <p>No. Convert to table organizes your data into a formatted table with column types and filters. It doesn’t calculate results for different inputs. A what-if data table does.</p>
+      </details>
+      <details>
+        <summary>Do the results update when I change my model?</summary>
+        <p>With method 1, yes, because every cell is a live formula. With What-If Studio, results are saved as values so large tables stay fast; click Refresh in the sidebar after a change.</p>
+      </details>
+      <details>
+        <summary>How big can a table be?</summary>
+        <p>On the free plan, one-variable tables can have up to 10 input values. Pro removes the limit and adds two-variable tables. Large tables are calculated in batches so they don’t time out.</p>
+      </details>
+      <details>
+        <summary>Can the input cell be on a different sheet from the table?</summary>
+        <p>Yes. Click Use selection while that cell is selected, and the sidebar fills in the full reference, including the sheet name.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
+        <li><a href="scenarios-google-sheets.html">Scenario Manager in Google Sheets<span>Compare best, expected and worst cases side by side.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>
