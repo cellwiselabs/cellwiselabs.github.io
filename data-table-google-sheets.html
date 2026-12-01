@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cellwiselabs.com/data-table-google-sheets.html">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a data table in Google Sheets", "description": "Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/data-table-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a data table in Google Sheets", "description": "Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/data-table-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}, "video": {"@type": "VideoObject", "name": "How to Make a Data Table in Google Sheets", "description": "Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.", "thumbnailUrl": "https://cellwiselabs.com/img/video-data-tables.jpg", "uploadDate": "2026-11-30", "duration": "PT1M10S", "embedUrl": "https://www.youtube-nocookie.com/embed/V-63R1EhpRA", "contentUrl": "https://www.youtube.com/watch?v=V-63R1EhpRA"}}</script>
 </head>
 <body>
   <header class="top">
@@ -33,6 +33,16 @@
       <h1>How to make a data table in Google Sheets</h1>
       <p class="meta">Updated November 30, 2026 · 6-minute read</p>
       <div class="callout"><p><b>Short answer:</b> Google Sheets has no Data Table command like Excel’s <i>What-If Analysis → Data Table</i>. If your whole calculation fits in one formula, you can copy that formula across a grid (method 1). If it spans several cells, use an add-on that plugs each value into your model for you (method 2).</p></div>
+
+      <div class="video">
+        <div class="frame">
+          <button class="yt" type="button" data-id="V-63R1EhpRA" data-title="How to Make a Data Table in Google Sheets" aria-label="Play video: How to Make a Data Table in Google Sheets">
+            <img src="img/video-data-tables.jpg" width="1280" height="720" alt="">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p>Prefer to watch? This 1-minute video walks through the same example. Pressing play loads it from YouTube. <a href="https://www.youtube.com/playlist?list=PLQlOrgcQAfWc">See all the videos</a>.</p>
+      </div>
 
       <p>A data table shows how a result changes when you change one or two inputs, for example your monthly loan payment at seven different interest rates, or at every combination of rate and loan length. Here’s the model used in both methods below:</p>
 <div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Loan amount</td><td class="n">$300,000.00</td></tr><tr><th>2</th><td>Annual rate</td><td class="n">6.50%</td></tr><tr><th>3</th><td>Years</td><td class="n">30</td></tr><tr><th>4</th><td>Monthly payment</td><td class="f">=PMT(B2/12, B3*12, -B1)</td></tr><tr><th>5</th><td>Total interest</td><td class="f">=B4*B3*12-B1</td></tr></table></div>
@@ -133,6 +143,18 @@
       <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('button.yt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d5246dbef2409e8ea89ce9f1bf5eed"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

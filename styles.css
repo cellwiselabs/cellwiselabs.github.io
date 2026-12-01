@@ -116,3 +116,15 @@ table.cases th:first-child { text-align: left; }
   table.sheet th, table.sheet td { padding: 4px 7px; }
   table.sheet td.f { font-size: 12px; }
 }
+
+/* Guide videos: a thumbnail that turns into the YouTube player when pressed */
+.video { margin: 24px 0 8px; }
+.video .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #111; border: 1px solid var(--line); }
+.video .frame > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video button.yt { padding: 0; margin: 0; cursor: pointer; background: none; }
+.video button.yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(29, 29, 39, 0.82); transition: transform 0.15s, background 0.15s; }
+.video .play::after { content: ""; position: absolute; left: 30px; top: 23px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent #fff; }
+.video button.yt:hover .play, .video button.yt:focus-visible .play { background: var(--purple); transform: scale(1.06); }
+.video button.yt:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.video p { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
