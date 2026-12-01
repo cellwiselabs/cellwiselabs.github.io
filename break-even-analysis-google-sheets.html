@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break-Even Analysis in Google Sheets: Formula, Chart and Goal Seek · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/break-even-analysis-google-sheets.html">
+  <meta name="description" content="Break-even analysis in Google Sheets, step by step: formulas for break-even units, revenue and price, a profit goal, a break-even chart and Goal Seek.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Break-even analysis in Google Sheets">
+  <meta property="og:description" content="Break-even analysis in Google Sheets, step by step: formulas for break-even units, revenue and price, a profit goal, a break-even chart and Goal Seek.">
+  <meta property="og:url" content="https://cellwiselabs.com/break-even-analysis-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Break-even analysis in Google Sheets", "description": "Break-even analysis in Google Sheets, step by step: formulas for break-even units, revenue and price, a profit goal, a break-even chart and Goal Seek.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/break-even-analysis-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}, "video": {"@type": "VideoObject", "name": "How to Use Goal Seek in Google Sheets", "description": "How to Use Goal Seek in Google Sheets: a 1-minute, step-by-step video from Cellwise Labs.", "thumbnailUrl": "https://cellwiselabs.com/img/video-goal-seek.jpg", "uploadDate": "2026-11-30", "duration": "PT1M1S", "embedUrl": "https://www.youtube-nocookie.com/embed/4EU6VdIDYKA", "contentUrl": "https://www.youtube.com/watch?v=4EU6VdIDYKA"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Break-even analysis</p>
+      <h1>Break-even analysis in Google Sheets</h1>
+      <p class="meta">Updated November 30, 2026 · 6-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> Your break-even point in units is <i>fixed costs ÷ (price − cost per unit)</i>. In Google Sheets that’s one formula, such as <code>=B4/(B1-B3)</code>. Sheets has no break-even function, so you write the formula yourself, and Goal Seek handles models too complex to rearrange.</p></div>
+
+      <div class="video">
+        <div class="frame">
+          <button class="yt" type="button" data-id="4EU6VdIDYKA" data-title="How to Use Goal Seek in Google Sheets" aria-label="Play video: How to Use Goal Seek in Google Sheets">
+            <img src="img/video-goal-seek.jpg" width="1280" height="720" alt="">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p>Prefer to watch? This 1-minute video solves the same break-even model with Goal Seek. Pressing play loads it from YouTube. <a href="https://www.youtube.com/playlist?list=PLQlOrgcQAfWc">See all the videos</a>.</p>
+      </div>
+
+      <p>Break-even analysis tells you how much you need to sell before you stop losing money. Here’s a small business model, the same one the What-If Studio add-on inserts as an example. It sells 400 units a month at $25 each and loses $1,600 a month:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Price per unit</td><td class="n">$25.00</td></tr><tr><th>2</th><td>Units sold per month</td><td class="n">400</td></tr><tr><th>3</th><td>Cost per unit</td><td class="n">$9.00</td></tr><tr><th>4</th><td>Fixed costs per month</td><td class="n">$8,000.00</td></tr><tr><th>5</th><td>Revenue</td><td class="f">=B1*B2</td></tr><tr><th>6</th><td>Total costs</td><td class="f">=B3*B2+B4</td></tr><tr><th>7</th><td>Profit</td><td class="f">=B5-B6</td></tr></table></div>
+      <p>B1 to B4 are inputs you type. B5 to B7 are formulas: revenue is $10,000, total costs are $11,600, and profit is −$1,600.</p>
+
+      <h2>Step 1: find the contribution margin</h2>
+      <p>Each unit you sell brings in its price and costs its variable cost. What’s left over goes toward your fixed costs. That’s the contribution margin:</p>
+      <code class="formula">=B1-B3</code>
+      <p>Here it’s $25 − $9 = <b>$16 a unit</b>. Each sale covers $16 of the $8,000 in fixed costs.</p>
+
+      <h2>Step 2: the break-even point in units and in dollars</h2>
+      <p>Divide fixed costs by the contribution margin to get the number of units that covers them:</p>
+      <code class="formula">=B4/(B1-B3)</code>
+      <p>That’s $8,000 ÷ $16 = <b>500 units a month</b>. If your answer has decimals, wrap the formula in <code>ROUNDUP</code>, as in <code>=ROUNDUP(B4/(B1-B3))</code>, because you can’t sell part of a unit.</p>
+      <p>For break-even revenue, multiply those units by the price, or use this formula, which divides fixed costs by the share of each sale you keep:</p>
+      <code class="formula">=B4/(1-B3/B1)</code>
+      <p>Both give <b>$12,500 a month</b>. At 400 units, this business is 100 units short.</p>
+
+      <h2>Step 3: the break-even price</h2>
+      <p>If you can’t sell more, the question becomes what to charge. Solve the profit formula for price at your current volume:</p>
+      <code class="formula">=B3+B4/B2</code>
+      <p>At 400 units a month, the break-even price is <b>$29</b>.</p>
+
+      <h2>Step 4: plan for a profit goal</h2>
+      <p>Breaking even pays the bills but earns nothing, so add the profit you want to your fixed costs. For $2,000 a month in profit:</p>
+      <ul>
+        <li>Units needed at $25: <code>=(B4+2000)/(B1-B3)</code> gives <b>625 units</b>.</li>
+        <li>Price needed at 400 units: <code>=B3+(B4+2000)/B2</code> gives <b>$34</b>.</li>
+      </ul>
+      <p>Put the goal in a cell of its own instead of typing 2000 into the formulas, so you can change it in one place.</p>
+
+      <h2>Step 5: draw a break-even chart</h2>
+      <p>A chart shows where revenue catches up with costs. Build a small table with a row for each sales level:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td>Units</td><td>Revenue</td><td>Total costs</td></tr><tr><th>2</th><td class="n">0</td><td class="f">=D2*$B$1</td><td class="f">=D2*$B$3+$B$4</td></tr><tr><th>3</th><td class="n">100</td><td class="f">=D3*$B$1</td><td class="f">=D3*$B$3+$B$4</td></tr><tr><th>4</th><td class="n">…</td><td>…</td><td>…</td></tr><tr><th>12</th><td class="n">1,000</td><td class="f">=D12*$B$1</td><td class="f">=D12*$B$3+$B$4</td></tr></table></div>
+      <ol>
+        <li>In D1:F1, type <code>Units</code>, <code>Revenue</code> and <code>Total costs</code>.</li>
+        <li>Type 0, 100, 200 and so on up to 1,000 in D2:D12.</li>
+        <li>In E2, enter <code>=D2*$B$1</code>. In F2, enter <code>=D2*$B$3+$B$4</code>. Fill both down to row 12.</li>
+        <li>Select D1:F12 and choose <i>Insert → Chart</i>. In the chart editor, set <b>Chart type</b> to <b>Line chart</b>.</li>
+      </ol>
+      <p>The cost line starts at $8,000, your fixed costs, and the revenue line starts at zero. They cross at 500 units and $12,500. Left of that point you lose money, and right of it you make money.</p>
+
+      <h2>When the formulas stop working: Goal Seek</h2>
+      <p>The formulas above work because profit here is simple arithmetic. Real models add volume discounts, payment fees, tax or costs that jump at certain volumes, and then you can’t rearrange the math. Goal Seek gets around that by trying values for you: it sets the profit cell to 0 by changing the price cell, or the units cell.</p>
+      <p>Google Sheets has no Goal Seek built in. What-If Studio, our add-on, adds one:</p>
+      <ol>
+        <li>Choose <i>Extensions → What-If Studio → Open What-If Studio</i> and click the <b>Goal Seek</b> tab.</li>
+        <li>Set cell <code>B7</code> (profit), To value <code>0</code>, By changing cell <code>B1</code> (price).</li>
+        <li>Click <b>Solve</b>. B1 becomes $29 and profit becomes $0. Click <b>Undo</b> in the sidebar to put the old price back.</li>
+      </ol>
+      <figure>
+        <img src="img/break-even-goal-seek.jpg" width="1200" height="548" alt="The break-even example in Google Sheets with the What-If Studio sidebar: Goal Seek has set profit in B7 to 0 by changing the price in B1, which is now $29">
+        <figcaption>Goal Seek finds the break-even price: at $29, profit is exactly $0.</figcaption>
+      </figure>
+      <p>To find break-even units instead, change cell <code>B2</code>, and Goal Seek returns 500. To try it without building anything, choose <i>Extensions → What-If Studio → More examples → Break-even price (Goal Seek)</i>, which adds this exact model. Goal Seek is free with no limit, and the <a href="goal-seek-google-sheets.html">Goal Seek guide</a> has more examples.</p>
+      <p>To see how profit changes across many prices and sales levels at once, read <a href="sensitivity-analysis-google-sheets.html">sensitivity analysis in Google Sheets</a>.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>What’s the break-even formula?</summary>
+        <p>Break-even units = fixed costs ÷ (price per unit − variable cost per unit). Break-even revenue = fixed costs ÷ (1 − variable cost ÷ price). In Google Sheets, put each number in its own cell and point the formula at those cells.</p>
+      </details>
+      <details>
+        <summary>Does Google Sheets have a break-even function?</summary>
+        <p>No. There’s no BREAKEVEN function, but the formula is short enough to write yourself. For models you can’t rearrange, use Goal Seek from an add-on such as What-If Studio.</p>
+      </details>
+      <details>
+        <summary>What counts as a fixed cost, and what counts as a variable cost?</summary>
+        <p>Fixed costs stay the same however much you sell, such as rent, software subscriptions and salaries. Variable costs rise with each unit you sell, such as materials, packaging, shipping and payment processing fees.</p>
+      </details>
+      <details>
+        <summary>How do I do break-even analysis for more than one product?</summary>
+        <p>Use a weighted average contribution margin: work out each product’s margin, weight it by its share of the units you sell, and divide fixed costs by that average. That gives total units, which you split by the same shares.</p>
+      </details>
+      <details>
+        <summary>Is there a break-even template for Google Sheets?</summary>
+        <p>What-If Studio inserts a ready-made break-even model: choose Extensions → What-If Studio → More examples → Break-even price (Goal Seek). You can also copy the model at the top of this page; it’s seven cells.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="data-table-google-sheets.html">How to make a data table in Google Sheets<span>One- and two-variable tables, like Excel’s What-If Data Table.</span></a></li>
+        <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
+        <li><a href="scenarios-google-sheets.html">Scenario Manager in Google Sheets<span>Compare best, expected and worst cases side by side.</span></a></li>
+        <li><a href="sensitivity-analysis-google-sheets.html">Sensitivity analysis in Google Sheets<span>See which inputs move your profit most, with one- and two-variable tables.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('button.yt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d5246dbef2409e8ea89ce9f1bf5eed"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

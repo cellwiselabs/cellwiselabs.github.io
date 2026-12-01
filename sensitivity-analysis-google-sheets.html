@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensitivity Analysis in Google Sheets (One- and Two-Variable) · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/sensitivity-analysis-google-sheets.html">
+  <meta name="description" content="How to do sensitivity analysis in Google Sheets: find which inputs move your profit most, then build one- and two-variable tables, with a worked example.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sensitivity analysis in Google Sheets">
+  <meta property="og:description" content="How to do sensitivity analysis in Google Sheets: find which inputs move your profit most, then build one- and two-variable tables, with a worked example.">
+  <meta property="og:url" content="https://cellwiselabs.com/sensitivity-analysis-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sensitivity analysis in Google Sheets", "description": "How to do sensitivity analysis in Google Sheets: find which inputs move your profit most, then build one- and two-variable tables, with a worked example.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/sensitivity-analysis-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}, "video": {"@type": "VideoObject", "name": "How to Make a Data Table in Google Sheets", "description": "How to Make a Data Table in Google Sheets: a 1-minute, step-by-step video from Cellwise Labs.", "thumbnailUrl": "https://cellwiselabs.com/img/video-data-tables.jpg", "uploadDate": "2026-11-30", "duration": "PT1M10S", "embedUrl": "https://www.youtube-nocookie.com/embed/V-63R1EhpRA", "contentUrl": "https://www.youtube.com/watch?v=V-63R1EhpRA"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Sensitivity analysis</p>
+      <h1>Sensitivity analysis in Google Sheets</h1>
+      <p class="meta">Updated November 30, 2026 · 6-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> Sensitivity analysis shows how much a result changes when you change an input. In Google Sheets you can build it with formulas for simple models: a +10% test for each input, a one-variable table and a two-variable grid. For models that span many cells, a data table add-on plugs each value into your real model for you.</p></div>
+
+      <div class="video">
+        <div class="frame">
+          <button class="yt" type="button" data-id="V-63R1EhpRA" data-title="How to Make a Data Table in Google Sheets" aria-label="Play video: How to Make a Data Table in Google Sheets">
+            <img src="img/video-data-tables.jpg" width="1280" height="720" alt="">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p>Prefer to watch? This 1-minute video shows the Data Table tool step by step, on a loan example. Pressing play loads it from YouTube. <a href="https://www.youtube.com/playlist?list=PLQlOrgcQAfWc">See all the videos</a>.</p>
+      </div>
+
+      <p>Before you commit to a price or a budget, it helps to know which numbers your result depends on most, and how far they can move before the plan stops working. We’ll use the same small business model as our <a href="break-even-analysis-google-sheets.html">break-even guide</a>. At $25 a unit and 400 units a month, it loses $1,600 a month:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Price per unit</td><td class="n">$25.00</td></tr><tr><th>2</th><td>Units sold per month</td><td class="n">400</td></tr><tr><th>3</th><td>Cost per unit</td><td class="n">$9.00</td></tr><tr><th>4</th><td>Fixed costs per month</td><td class="n">$8,000.00</td></tr><tr><th>5</th><td>Revenue</td><td class="f">=B1*B2</td></tr><tr><th>6</th><td>Total costs</td><td class="f">=B3*B2+B4</td></tr><tr><th>7</th><td>Profit</td><td class="f">=B5-B6</td></tr></table></div>
+
+      <h2>Which input matters most? The +10% test</h2>
+      <p>Raise each input by 10% while holding the others where they are, and see how far profit moves. Below the model, add these cells:</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>10</th><td>Input +10%</td><td>Profit</td><td>Change</td></tr><tr><th>11</th><td>Price</td><td class="f">=B1*1.1*B2-(B3*B2+B4)</td><td class="f">=B11-$B$7</td></tr><tr><th>12</th><td>Units sold</td><td class="f">=B1*B2*1.1-(B3*B2*1.1+B4)</td><td class="f">=B12-$B$7</td></tr><tr><th>13</th><td>Cost per unit</td><td class="f">=B1*B2-(B3*1.1*B2+B4)</td><td class="f">=B13-$B$7</td></tr><tr><th>14</th><td>Fixed costs</td><td class="f">=B1*B2-(B3*B2+B4*1.1)</td><td class="f">=B14-$B$7</td></tr></table></div>
+      <p>Each formula in column B is the profit formula with one input raised 10%, and column C compares it with today’s profit in B7. Sorted by size, the results are:</p>
+<div class="scroll"><table class="sheet cases">
+<tr><th>Input raised 10%</th><th>New value</th><th>Profit</th><th>Change in profit</th></tr>
+<tr><th>Price</th><td class="n">$27.50</td><td class="n">−$600</td><td class="n"><b>+$1,000</b></td></tr>
+<tr><th>Fixed costs</th><td class="n">$8,800</td><td class="n">−$2,400</td><td class="n"><b>−$800</b></td></tr>
+<tr><th>Units sold</th><td class="n">440</td><td class="n">−$960</td><td class="n"><b>+$640</b></td></tr>
+<tr><th>Cost per unit</th><td class="n">$9.90</td><td class="n">−$1,960</td><td class="n"><b>−$360</b></td></tr>
+</table></div>
+      <p>Price is the strongest lever: a 10% price rise adds $1,000 a month, far more than selling 10% more units ($640). Fixed costs come next. That’s where to focus your effort, and your research. Drawn as a chart, this comparison is often called a tornado chart.</p>
+      <p>Rewriting the profit formula works for a seven-cell model. In a real model, profit sits at the end of a long chain of cells, and rewriting that chain for each test is slow and easy to get wrong. The add-on method below changes the real input cells instead.</p>
+
+      <h2>One input, many values: a one-variable table</h2>
+      <p>To see profit across a range of prices, list the prices down a column and calculate profit for each:</p>
+      <ol>
+        <li>Type <code>Price</code> in A16 and <code>Profit</code> in B16.</li>
+        <li>Type the prices 24, 26, 28, 30, 32 and 34 in A17:A22.</li>
+        <li>In B17, enter <code>=(A17-$B$3)*$B$2-$B$4</code>, then fill it down to B22.</li>
+      </ol>
+<div class="scroll"><table class="sheet cases">
+<tr><th>Price</th><th>$24</th><th>$26</th><th>$28</th><th>$30</th><th>$32</th><th>$34</th></tr>
+<tr><th>Profit</th><td class="n">−$2,000</td><td class="n">−$1,200</td><td class="n">−$400</td><td class="n">$400</td><td class="n">$1,200</td><td class="n">$2,000</td></tr>
+</table></div>
+      <p>Each $1 of price is worth $400 a month in profit, and profit turns positive between $28 and $30. That fits the break-even price of $29.</p>
+
+      <h2>Two inputs at once: price and units</h2>
+      <p>Price and sales volume often move together, so it helps to see every combination:</p>
+      <ol>
+        <li>Type the units 300, 400, 500 and 600 across E16:H16, and the prices 24 to 34 down D17:D22.</li>
+        <li>In E17, enter <code>=($D17-$B$3)*E$16-$B$4</code>.</li>
+        <li>Fill it right to column H, then down to row 22. <code>$D17</code> always reads the price from column D, and <code>E$16</code> always reads the units from row 16.</li>
+      </ol>
+<div class="scroll"><table class="sheet cases">
+<tr><th>Price ↓ · Units →</th><th>300</th><th>400</th><th>500</th><th>600</th></tr>
+<tr><th>$24</th><td class="n">−$3,500</td><td class="n">−$2,000</td><td class="n">−$500</td><td class="n">$1,000</td></tr>
+<tr><th>$26</th><td class="n">−$2,900</td><td class="n">−$1,200</td><td class="n">$500</td><td class="n">$2,200</td></tr>
+<tr><th>$28</th><td class="n">−$2,300</td><td class="n">−$400</td><td class="n">$1,500</td><td class="n">$3,400</td></tr>
+<tr><th>$30</th><td class="n">−$1,700</td><td class="n">$400</td><td class="n">$2,500</td><td class="n">$4,600</td></tr>
+<tr><th>$32</th><td class="n">−$1,100</td><td class="n">$1,200</td><td class="n">$3,500</td><td class="n">$5,800</td></tr>
+<tr><th>$34</th><td class="n">−$500</td><td class="n">$2,000</td><td class="n">$4,500</td><td class="n">$7,000</td></tr>
+</table></div>
+      <p>Read across a row to see what extra sales are worth at that price, and down a column to see what a price change is worth at that volume. At 400 units you need $30 to make money, at 500 units even $26 works, and at 300 units no price in the table breaks even.</p>
+      <p>To color it, select E17:H22 and choose <i>Format → Conditional formatting</i>, then the <b>Color scale</b> tab. Losses and profits stand out at a glance.</p>
+
+      <h2>The same tables on any model, with What-If Studio</h2>
+      <p>The formulas above only work because this profit formula is simple enough to rewrite in each cell. What-If Studio, our add-on, builds Excel-style data tables instead: it puts each value into your real input cell, lets Google Sheets recalculate the whole model, and records the result.</p>
+      <h3>One-variable table</h3>
+      <ol>
+        <li>Type <code>Price</code> in A16 and enter <code>=B7</code> in B16 (the cell to watch), with the prices in A17:A22.</li>
+        <li>Choose <i>Extensions → What-If Studio → Open What-If Studio</i> and click the <b>Data Table</b> tab.</li>
+        <li>Set <b>Table range</b> to A16:B22 and <b>Column input cell</b> to <code>B1</code>, the price.</li>
+        <li>Click <b>Create table</b>. To watch more results, such as revenue, put <code>=B5</code> in C16 and widen the table range to A16:C22.</li>
+      </ol>
+      <h3>Two-variable table (Pro)</h3>
+      <ol>
+        <li>Put <code>=B7</code> in D16, the units across E16:H16 and the prices down D17:D22.</li>
+        <li>Set <b>Table range</b> to D16:H22, <b>Row input cell</b> to <code>B2</code> (units, across the top) and <b>Column input cell</b> to <code>B1</code> (price, down the side).</li>
+        <li>Click <b>Create table</b>.</li>
+      </ol>
+      <p>Results are saved as plain values, so large tables stay fast. After you change the model, click <b>Refresh</b> next to the table in the sidebar. For the +10% test on a large model, run a one-variable table for each input with three values: 10% below, today’s value and 10% above. The <a href="data-table-google-sheets.html">data table guide</a> covers the layout rules in more detail, and <a href="scenarios-google-sheets.html">Scenarios</a> compare whole sets of inputs, such as a best and a worst case.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>What is sensitivity analysis in a spreadsheet?</summary>
+        <p>It shows how much a result, such as profit, changes when you change one or two inputs, such as price or sales volume. It tells you which assumptions matter most, and how wrong they can be before a plan stops working.</p>
+      </details>
+      <details>
+        <summary>Is sensitivity analysis the same as what-if analysis?</summary>
+        <p>It’s one kind of what-if analysis. Sensitivity analysis changes inputs step by step and compares the results. Scenario analysis compares a few complete sets of inputs, such as best, expected and worst cases.</p>
+      </details>
+      <details>
+        <summary>How do I make a tornado chart in Google Sheets?</summary>
+        <p>Google Sheets has no tornado chart type, but you can get close. List each input’s change in profit at −10% and at +10% in two columns, sort by the size of the change, and insert a stacked bar chart. The longest bars are the inputs that matter most.</p>
+      </details>
+      <details>
+        <summary>Does Google Sheets have a data table like Excel?</summary>
+        <p>No. Excel’s What-If Analysis → Data Table has no equivalent in Google Sheets. You can copy a formula across a grid, as shown above, or use an add-on such as What-If Studio.</p>
+      </details>
+      <details>
+        <summary>How many values should I test?</summary>
+        <p>Five to ten values per input is usually enough to see the pattern. Center them on today’s value and go far enough out to cover a realistic best and worst case.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="data-table-google-sheets.html">How to make a data table in Google Sheets<span>One- and two-variable tables, like Excel’s What-If Data Table.</span></a></li>
+        <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
+        <li><a href="scenarios-google-sheets.html">Scenario Manager in Google Sheets<span>Compare best, expected and worst cases side by side.</span></a></li>
+        <li><a href="break-even-analysis-google-sheets.html">Break-even analysis in Google Sheets<span>Break-even units, revenue and price, a profit goal and a break-even chart.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('button.yt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d5246dbef2409e8ea89ce9f1bf5eed"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
