@@ -19,7 +19,7 @@
   <main class="legal">
     <div class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective November 23, 2026 · Updated November 30, 2026</p>
+      <p class="meta">Effective November 23, 2026 · Updated December 20, 2026</p>
 
       <p>This policy explains what information the What-If Studio add-on for Google Sheets™ ("What-If Studio", "the add-on") uses, and how. What-If Studio is made by Cellwise Labs, a trade name of Deadline Wallet LLC ("we", "us"). The short version: your spreadsheet data stays in Google, and we never see it.</p>
 
@@ -28,7 +28,7 @@
       <ul>
         <li><b>View and manage spreadsheets that this application has been installed in.</b> The add-on only works with the spreadsheet you open it in. It reads the cells you choose (for example, your formula and input cells) and writes results back into that spreadsheet.</li>
         <li><b>Display and run third-party web content in prompts and sidebars inside Google applications.</b> This shows the add-on's sidebar.</li>
-        <li><b>Connect to an external service.</b> This is used only to check a Pro license key with our payment provider, Polar (see sections 3 and 4).</li>
+        <li><b>Connect to an external service.</b> This is used only to talk to our payment provider, Polar: to start a Pro checkout when you click Get Pro, and to activate and check your Pro license (see sections 3 and 4).</li>
       </ul>
       <p>When you install any add-on from the Google Workspace Marketplace, Google may also show that the add-on can see your email address and basic profile. What-If Studio does not read, store or use your email address or profile.</p>
 
@@ -37,12 +37,17 @@
         <li><b>Data table settings</b> are stored in your spreadsheet as named ranges (beginning with "WIS_DT_").</li>
         <li><b>Saved scenarios</b> are stored inside your spreadsheet's add-on storage, so they travel with the file.</li>
         <li><b>Your Pro license key</b> and its activation ID are stored in your Google account's private storage for this add-on, so Pro works in all your spreadsheets.</li>
+        <li><b>An open checkout.</b> When you click Get Pro, the ID of that Polar checkout is kept in the same private storage so the add-on can turn on Pro when you finish paying. It's deleted once Pro is on, and ignored after 24 hours.</li>
         <li><b>A count of your successful runs</b>, and whether you've answered our request for a review, are stored in the same private storage. They're used only to decide when to show that request (after your 3rd, 10th and 30th successful run, until you answer it), and they never leave Google.</li>
       </ul>
       <p>All of this is stored by Google. We cannot see your spreadsheets, your scenarios or your data table contents.</p>
 
       <h2>3. What leaves Google</h2>
-      <p>The only information the add-on sends outside Google is your <b>license key</b> and a short <b>activation label</b>. These go to Polar (api.polar.sh), our payment provider, when you activate Pro, about once a day after that to confirm the license is still valid, and when you remove the license.</p>
+      <p>The add-on only ever contacts Polar (api.polar.sh), our payment provider. It sends:</p>
+      <ul>
+        <li><b>Your license key</b> and a short <b>activation label</b>, when you activate Pro, about once a day after that to confirm the license is still valid, and when you remove the license.</li>
+        <li><b>A checkout request</b>, when you click Get Pro. It names only the Pro plans and says the request came from the add-on. While that checkout is open, the add-on asks Polar whether it's finished and, once you've paid, looks up the license key Polar created for your purchase so it can activate it for you. You type your email and payment details on Polar's own checkout page, not in the add-on.</li>
+      </ul>
       <p>The activation label reads "Google Sheets add-on" followed by the first 8 characters of a temporary, anonymous key that Google gives the add-on for each user. Google changes this key every 30 days. It doesn't include your name, your email address or anything from your spreadsheets. No spreadsheet contents are ever sent outside Google.</p>
 
       <h2>4. Who we share, transfer or disclose Google user data with</h2>
@@ -50,7 +55,7 @@
       <ul>
         <li><b>We do not sell, rent, share, transfer or disclose Google user data to third parties.</b> We don't share it with advertisers, data brokers or analytics companies.</li>
         <li><b>Google.</b> The add-on runs entirely on Google's own infrastructure (Google Apps Script), so Google processes and stores this data on your behalf under its own terms.</li>
-        <li><b>Polar, our payment provider.</b> Polar receives only your license key and the activation label described in section 3, and only to activate and check your Pro license. Polar never receives spreadsheet contents.</li>
+        <li><b>Polar, our payment provider.</b> Polar receives only your license key, the activation label and the checkout requests described in section 3, and only to sell, activate and check your Pro license. Polar never receives spreadsheet contents.</li>
         <li><b>Us, for error reports.</b> If the add-on hits an error, the technical error message (which can include a sheet name or cell reference, but not your spreadsheet's contents) is saved to our private Google Cloud error log. Only we can see it, and we use it only to fix bugs.</li>
         <li><b>When the law requires it.</b> We disclose information only if required by law, such as a valid court order, and only what is legally required.</li>
         <li><b>If the business changes hands.</b> If Cellwise Labs or What-If Studio is sold or merged, information may transfer to the new owner. It would remain covered by this policy, and we would tell you first on our website.</li>
@@ -62,7 +67,7 @@
         <li><b>Your data stays on Google's servers.</b> We don't run our own servers or databases, and we keep no copies of your spreadsheets, scenarios or data tables. Google encrypts this data in transit and at rest.</li>
         <li><b>The narrowest spreadsheet permission.</b> The add-on can only open the spreadsheet you're using it in. It can't see your other files.</li>
         <li><b>Private license storage.</b> Your license key and activation ID are kept in Google's private per-user storage for this add-on. Only the add-on, running under your own Google account, can read them, and other people using the same spreadsheet can't see them.</li>
-        <li><b>Encrypted, restricted connections.</b> The license check uses an encrypted HTTPS connection. The add-on's settings (its manifest) block it from contacting any address other than api.polar.sh.</li>
+        <li><b>Encrypted, restricted connections.</b> All connections to Polar use encrypted HTTPS. The add-on's settings (its manifest) block it from contacting any address other than api.polar.sh.</li>
         <li><b>Limited access on our side.</b> Only the owner of Cellwise Labs can access our developer accounts and error logs. Google deletes error logs automatically after a limited time (about 30 days).</li>
         <li><b>No card details.</b> Payments are handled entirely by Polar and its payment processor. We never see or store full card numbers.</li>
       </ul>
