@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to Make a Data Table in Google Sheets (Like Excel) · What-If Studio</title>
+  <title>How to Make a Data Table in Google Sheets (2 Ways) · What-If Studio</title>
   <link rel="canonical" href="https://cellwiselabs.com/data-table-google-sheets.html">
-  <meta name="description" content="Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.">
+  <meta name="description" content="Turn your data into a table with Format → Convert to table, or build an Excel-style what-if data table that shows results for different inputs. Step by step, with a loan example.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How to make a data table in Google Sheets">
-  <meta property="og:description" content="Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.">
+  <meta property="og:description" content="Turn your data into a table with Format → Convert to table, or build an Excel-style what-if data table that shows results for different inputs. Step by step, with a loan example.">
   <meta property="og:url" content="https://cellwiselabs.com/data-table-google-sheets.html">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a data table in Google Sheets", "description": "Google Sheets has no Data Table command like Excel. Here are two ways to build one- and two-variable what-if tables in Sheets, with a worked loan example.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://cellwiselabs.com/data-table-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}, "video": {"@type": "VideoObject", "name": "How to Make a Data Table in Google Sheets", "description": "How to Make a Data Table in Google Sheets: a 1-minute, step-by-step video from Cellwise Labs.", "thumbnailUrl": "https://cellwiselabs.com/img/video-data-tables.jpg", "uploadDate": "2026-11-30T19:30:00-05:00", "duration": "PT1M10S", "embedUrl": "https://www.youtube-nocookie.com/embed/V-63R1EhpRA", "contentUrl": "https://www.youtube.com/watch?v=V-63R1EhpRA"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a data table in Google Sheets", "description": "Turn your data into a table with Format → Convert to table, or build an Excel-style what-if data table that shows results for different inputs. Step by step, with a loan example.", "datePublished": "2026-11-30", "dateModified": "2026-12-20", "mainEntityOfPage": "https://cellwiselabs.com/data-table-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}, "video": {"@type": "VideoObject", "name": "How to Make a Data Table in Google Sheets", "description": "How to Make a Data Table in Google Sheets: a 1-minute, step-by-step video from Cellwise Labs.", "thumbnailUrl": "https://cellwiselabs.com/img/video-data-tables.jpg", "uploadDate": "2026-11-30T19:30:00-05:00", "duration": "PT1M10S", "embedUrl": "https://www.youtube-nocookie.com/embed/V-63R1EhpRA", "contentUrl": "https://www.youtube.com/watch?v=V-63R1EhpRA"}}</script>
 </head>
 <body>
   <header class="top">
@@ -31,8 +31,26 @@
     <div class="wrap">
       <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Data tables</p>
       <h1>How to make a data table in Google Sheets</h1>
-      <p class="meta">Updated November 30, 2026 · 6-minute read</p>
-      <div class="callout"><p><b>Short answer:</b> Google Sheets has no Data Table command like Excel’s <i>What-If Analysis → Data Table</i>. If your whole calculation fits in one formula, you can copy that formula across a grid (method 1). If it spans several cells, use an add-on that plugs each value into your model for you (method 2).</p></div>
+      <p class="meta">Updated December 20, 2026 · 7-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> “Data table” means two different things in spreadsheets. Pick the one you need:</p>
+        <ul>
+          <li><b>A table of your data</b> (headers, filters, column types): select your data and choose <i>Format → Convert to table</i>. <a href="#convert">Steps below</a>.</li>
+          <li><b>An Excel-style what-if data table</b> (one result at many different inputs, like a loan payment at seven interest rates): Google Sheets has no built-in command for this. Jump to the <a href="#what-if">what-if data table methods</a>.</li>
+        </ul></div>
+
+      <h2 id="convert">Turn your data into a table</h2>
+      <p>Google Sheets can turn a range of cells into a table with a header row, a type for each column, and filters.</p>
+      <ol>
+        <li>Select your data, including the header row. You can also select empty cells to start a new table.</li>
+        <li>Choose <b>Format → Convert to table</b>.</li>
+        <li>For each column, pick a type such as Number, Text, Date, Dropdown or Checkbox. A typed column flags entries that don’t match.</li>
+        <li>Use the table menu to sort, filter or group your rows.</li>
+      </ol>
+      <p>Once it’s a table, formulas can refer to it by name, like <code>=SUM(Sales[Amount])</code>, and they keep working as you add rows. More in Google’s help: <a href="https://support.google.com/docs/answer/14239833" rel="noopener">Use tables in Google Sheets</a>.</p>
+      <p>That covers organizing data. If you want to see how a result changes when an input changes, keep reading.</p>
+
+      <h2 id="what-if">How to make a what-if data table in Google Sheets</h2>
+      <p>Excel has <i>What-If Analysis → Data Table</i>, which plugs a list of values into an input cell and records the result for each one. Google Sheets doesn’t have that command, but there are two ways to get the same table.</p>
 
       <div class="video">
         <div class="frame">
@@ -108,11 +126,11 @@
       <div class="faq">
       <details>
         <summary>Does Google Sheets have a data table feature?</summary>
-        <p>Not the what-if kind. Excel has Data Table under What-If Analysis, but Google Sheets has no What-If Analysis menu. You can copy a formula across a grid (method 1 above) or use an add-on such as What-If Studio.</p>
+        <p>Yes for organizing data: <a href="#convert">Format → Convert to table</a>. No for Excel’s what-if Data Table, which needs method 1 above or an add-on such as What-If Studio.</p>
       </details>
       <details>
         <summary>Isn’t “Convert to table” in Google Sheets the same thing?</summary>
-        <p>No. Convert to table organizes your data into a formatted table with column types and filters. It doesn’t calculate results for different inputs. A what-if data table does.</p>
+        <p>No. Convert to table organizes your data (see <a href="#convert">above</a>). It doesn’t calculate results for different inputs, and a what-if data table does.</p>
       </details>
       <details>
         <summary>Do the results update when I change my model?</summary>
