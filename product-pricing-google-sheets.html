@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Pricing Calculator in Google Sheets: Free Template · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/product-pricing-google-sheets.html">
+  <meta name="description" content="Free product pricing calculator for Google Sheets: set a price from your costs, payment fees and target profit margin, see margin vs. markup, and test prices against sales volume.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Product pricing calculator in Google Sheets (free template)">
+  <meta property="og:description" content="Free product pricing calculator for Google Sheets: set a price from your costs, payment fees and target profit margin, see margin vs. markup, and test prices against sales volume.">
+  <meta property="og:url" content="https://cellwiselabs.com/product-pricing-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Product pricing calculator in Google Sheets (free template)", "description": "Free product pricing calculator for Google Sheets: set a price from your costs, payment fees and target profit margin, see margin vs. markup, and test prices against sales volume.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": "https://cellwiselabs.com/product-pricing-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Product pricing</p>
+      <h1>Product pricing calculator in Google Sheets (free template)</h1>
+      <p class="meta">Updated December 20, 2026 · 4-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> To price a product for a target profit margin, add up your cost per unit and divide by one minus the margin. If a payment processor takes a cut of each sale, subtract that percentage too: <code>=(cost + fee per order) / (1 − fee % − margin)</code>. The free template below does this and rounds to a price that ends in .99.</p>
+      <p style="margin:14px 0 0"><a class="btn primary" href="https://docs.google.com/spreadsheets/d/15dQuw9qkwR21qggWc4zXOCmcCX0i4g0YDDjXCU0bK0g/copy">Copy the free template</a></p></div>
+
+      <h2>The pricing formula</h2>
+      <p>Here’s a product that costs $9 a unit to make, pack and ship. The payment processor takes 3% plus $0.30 an order, and you want a 40% profit margin.</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Materials per unit</td><td class="n">$6.00</td></tr><tr><th>2</th><td>Packaging per unit</td><td class="n">$1.00</td></tr><tr><th>3</th><td>Shipping per unit</td><td class="n">$2.00</td></tr><tr><th>4</th><td>Payment fee (% of price)</td><td class="n">3%</td></tr><tr><th>5</th><td>Payment fee per order</td><td class="n">$0.30</td></tr><tr><th>6</th><td>Target profit margin</td><td class="n">40%</td></tr><tr><th>7</th><td>Cost per unit</td><td class="f">=SUM(B1:B3)</td></tr><tr><th>8</th><td>Price for your target margin</td><td class="f">=(B7+B5)/(1-B4-B6)</td></tr><tr><th>9</th><td>Rounded price</td><td class="f">=CEILING(B8)-0.01</td></tr></table></div>
+      <p>The cost is $9.00 and the exact price is $16.32, which rounds up to <b>$16.99</b>. At that price the fees are $0.81, so you keep $7.18 a unit. That’s a 42.3% margin, a little over your 40% goal because of the rounding.</p>
+      <p>Why divide instead of adding 40% to the cost? Because margin is a share of the <i>price</i>, not of the cost. Adding 40% to $9 gives $12.60, and after fees that’s only about a 23% margin.</p>
+
+      <h2>Margin vs. markup</h2>
+      <p>The two get mixed up all the time. Both use the same profit, but they divide by different numbers:</p>
+      <ul>
+        <li><b>Margin</b> = profit ÷ price. At $16.99 with a $9 cost, (16.99 − 9) ÷ 16.99 = 47% before fees.</li>
+        <li><b>Markup</b> = profit ÷ cost. The same sale is (16.99 − 9) ÷ 9 = 88.8%.</li>
+      </ul>
+      <p>A 50% markup is only a 33% margin. The template shows both, so you can check a supplier’s or a marketplace’s numbers.</p>
+
+      <h2>What’s in the template</h2>
+      <ul>
+        <li><b>Pricing tab:</b> type your costs, fees and target margin in the blue cells. It shows the exact price, a rounded price, the fees at that price, profit per unit, margin and markup.</li>
+        <li><b>Price x units tab:</b> monthly profit at prices from $12 to $30 and sales of 200 to 1,000 units a month, after your fixed costs. It shows how many sales each price needs before you make money.</li>
+        <li>No add-on and no sign-in needed. <i>File → Make a copy</i> puts your own copy in your Google Drive.</li>
+      </ul>
+      <p><a class="btn primary" href="https://docs.google.com/spreadsheets/d/15dQuw9qkwR21qggWc4zXOCmcCX0i4g0YDDjXCU0bK0g/copy">Copy the free template</a></p>
+      <p>To find how many sales you need at one price, use the <a href="break-even-analysis-google-sheets.html">break-even guide</a> and its free template.</p>
+
+      <h2>Going further: test prices on your real model</h2>
+      <p>The Price x units grid works because profit is one short formula. Real pricing models add volume discounts, shipping tiers, ad costs and tax, and then one formula won’t cover it. What-If Studio, our add-on, runs your whole sheet for every price and sales level and fills the grid in for you. Its <a href="goal-seek-google-sheets.html">Goal Seek</a> finds the price that hits a profit target, and <a href="scenarios-google-sheets.html">Scenarios</a> compare best and worst cases side by side.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>What profit margin should I aim for?</summary>
+        <p>It depends on your market and your fixed costs. Use the Price x units tab: if the price your customers will pay doesn’t cover your fixed costs at the sales you expect, the margin is too low.</p>
+      </details>
+      <details>
+        <summary>Can I use it for Etsy, Shopify or Amazon fees?</summary>
+        <p>Yes. Put the marketplace’s percentage fee in “Payment fee (% of price)” and any flat fee per order in “Payment fee per order”. If there are several percentage fees, add them together.</p>
+      </details>
+      <details>
+        <summary>Is my data sent anywhere?</summary>
+        <p>No. Your copy lives in your own Google Drive, and nobody else can see it unless you share it.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="break-even-analysis-google-sheets.html">Break-even analysis in Google Sheets<span>Break-even units, revenue and price, a profit goal and a break-even chart.</span></a></li>
+        <li><a href="sensitivity-analysis-google-sheets.html">Sensitivity analysis in Google Sheets<span>See which inputs move your profit most, with one- and two-variable tables.</span></a></li>
+        <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('button.yt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d5246dbef2409e8ea89ce9f1bf5eed"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
