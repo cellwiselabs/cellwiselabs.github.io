@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Comparison in Google Sheets: Free Template · What-If Studio</title>
+  <link rel="canonical" href="https://cellwiselabs.com/loan-comparison-google-sheets.html">
+  <meta name="description" content="Free loan comparison template for Google Sheets: compare up to three loan or mortgage offers by monthly payment, total interest and fees, plus a rate-by-term table.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Loan comparison in Google Sheets (free template)">
+  <meta property="og:description" content="Free loan comparison template for Google Sheets: compare up to three loan or mortgage offers by monthly payment, total interest and fees, plus a rate-by-term table.">
+  <meta property="og:url" content="https://cellwiselabs.com/loan-comparison-google-sheets.html">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Loan comparison in Google Sheets (free template)", "description": "Free loan comparison template for Google Sheets: compare up to three loan or mortgage offers by monthly payment, total interest and fees, plus a rate-by-term table.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": "https://cellwiselabs.com/loan-comparison-google-sheets.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">What-If Studio</a>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Loan comparison</p>
+      <h1>Loan comparison in Google Sheets (free template)</h1>
+      <p class="meta">Updated December 20, 2026 · 4-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> To compare loans in Google Sheets, put each offer in its own column and use <code>PMT</code> for the monthly payment. Total interest is the payment times the number of months, minus the loan amount. Add the fees to get the true cost. The free template below does all of this for three offers.</p>
+      <p style="margin:14px 0 0"><a class="btn primary" href="https://docs.google.com/spreadsheets/d/17o5fmzP-mvPzTvKwGz9oyclHyqRvZoe3ZCiUWJUxXzE/copy">Copy the free template</a></p></div>
+
+      <h2>The comparison</h2>
+      <p>Here are three offers for a $300,000 loan: a plain 30-year loan, a 30-year loan with $4,000 of points to buy a lower rate, and a 15-year loan.</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td></td><td>Offer A</td><td>Offer B</td><td>Offer C</td></tr><tr><th>2</th><td>Loan amount</td><td class="n">$300,000</td><td class="n">$300,000</td><td class="n">$300,000</td></tr><tr><th>3</th><td>Annual rate</td><td class="n">6.50%</td><td class="n">6.125%</td><td class="n">5.75%</td></tr><tr><th>4</th><td>Years</td><td class="n">30</td><td class="n">30</td><td class="n">15</td></tr><tr><th>5</th><td>Fees and points</td><td class="n">$0</td><td class="n">$4,000</td><td class="n">$1,500</td></tr><tr><th>6</th><td>Monthly payment</td><td class="f">=PMT(B3/12, B4*12, -B2)</td><td class="f">…</td><td class="f">…</td></tr><tr><th>7</th><td>Total interest</td><td class="f">=B6*B4*12-B2</td><td class="f">…</td><td class="f">…</td></tr><tr><th>8</th><td>Interest + fees</td><td class="f">=B7+B5</td><td class="f">…</td><td class="f">…</td></tr></table></div>
+      <p>Fill B6:B8 right to column D, and you get:</p>
+<div class="scroll"><table class="sheet cases"><tr><th></th><th>Offer A</th><th>Offer B</th><th>Offer C</th></tr><tr><th>Monthly payment</th><td class="n">$1,896.20</td><td class="n">$1,822.83</td><td class="n">$2,491.23</td></tr><tr><th>Total interest</th><td class="n">$382,633</td><td class="n">$356,219</td><td class="n">$148,421</td></tr><tr><th>Interest + fees</th><td class="n">$382,633</td><td class="n">$360,219</td><td class="n">$149,921</td></tr></table></div>
+      <p>Offer C costs about $230,000 less in total but $595 more a month. Offer B saves $73.37 a month over A, so its $4,000 in points pays for itself after about 55 months, a little over 4½ years. If you might sell or refinance sooner than that, Offer A is cheaper.</p>
+      <p>That break-even month is one more formula: <code>=(C5-B5)/(B6-C6)</code> gives the months for Offer B’s extra fees to pay off against Offer A. Swap the columns to compare other pairs.</p>
+
+      <h2>What’s in the template</h2>
+      <ul>
+        <li><b>Compare tab:</b> the three offers above. Type your own amounts, rates, years and fees in the blue cells.</li>
+        <li><b>Rate x years tab:</b> a grid of the monthly payment for every rate from 5% to 8% and every term from 10 to 30 years, so you can see how much a quarter point or five extra years is worth.</li>
+        <li>No add-on and no sign-in needed. <i>File → Make a copy</i> puts your own copy in your Google Drive.</li>
+      </ul>
+      <p><a class="btn primary" href="https://docs.google.com/spreadsheets/d/17o5fmzP-mvPzTvKwGz9oyclHyqRvZoe3ZCiUWJUxXzE/copy">Copy the free template</a></p>
+
+      <h2>Going further: test any input in one click</h2>
+      <p>The Rate × years grid works because <code>PMT</code> is one formula you can copy. Once your sheet has more steps, like taxes, insurance and a monthly budget, copying the formula stops working. What-If Studio, our add-on, runs your whole sheet for every rate and term and fills the grid in for you. It can also use <a href="goal-seek-google-sheets.html">Goal Seek</a> to find the loan you can afford for a set payment.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Does the template work for car loans and personal loans?</summary>
+        <p>Yes. Any fixed-rate loan with equal monthly payments works. Enter the amount, the yearly rate, the term in years and any fees.</p>
+      </details>
+      <details>
+        <summary>Does it include property tax and insurance?</summary>
+        <p>No. It compares the loan itself. Add a row for tax and insurance under the payment if you want the full monthly housing cost.</p>
+      </details>
+      <details>
+        <summary>Is my data sent anywhere?</summary>
+        <p>No. Your copy lives in your own Google Drive, and nobody else can see it unless you share it.</p>
+      </details>
+      </div>
+
+      <h2>More guides</h2>
+      <ul class="related">
+        <li><a href="data-table-google-sheets.html">How to make a data table in Google Sheets<span>One- and two-variable tables, like Excel’s What-If Data Table.</span></a></li>
+        <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
+        <li><a href="guides.html">What-if analysis in Google Sheets<span>Goal Seek, Data Tables and Scenario Manager on one loan example.</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links"><a href="guides.html">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:cellwiselabs@gmail.com">Contact</a></div>
+      <p>© 2026 Deadline Wallet LLC, doing business as Cellwise Labs. What-If Studio is not affiliated with or endorsed by Google LLC or Microsoft Corporation.</p>
+      <p>Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Microsoft Excel® is a registered trademark of Microsoft Corporation.</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('button.yt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d5246dbef2409e8ea89ce9f1bf5eed"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
