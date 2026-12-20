@@ -3,11 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What-If Analysis in Google Sheets: Guides · What-If Studio</title>
+  <title>What-If Analysis in Google Sheets: Goal Seek, Data Tables &amp; Scenarios · What-If Studio</title>
   <link rel="canonical" href="https://cellwiselabs.com/guides.html">
-  <meta name="description" content="Step-by-step guides to Excel-style What-If Analysis in Google Sheets: data tables, Goal Seek and scenarios, with and without an add-on.">
+  <meta name="description" content="What-if analysis in Google Sheets: how to get Excel's Goal Seek, Data Table and Scenario Manager in Sheets, with a loan example for each and when to use which.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What-if analysis in Google Sheets">
+  <meta property="og:description" content="What-if analysis in Google Sheets: how to get Excel's Goal Seek, Data Table and Scenario Manager in Sheets, with a loan example for each and when to use which.">
+  <meta property="og:url" content="https://cellwiselabs.com/guides.html">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What-if analysis in Google Sheets", "description": "What-if analysis in Google Sheets: how to get Excel’s Goal Seek, Data Table and Scenario Manager in Sheets, with a loan example for each and when to use which.", "datePublished": "2026-11-30", "dateModified": "2026-12-20", "mainEntityOfPage": "https://cellwiselabs.com/guides.html", "author": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com"}, "publisher": {"@type": "Organization", "name": "Cellwise Labs", "url": "https://cellwiselabs.com", "logo": {"@type": "ImageObject", "url": "https://cellwiselabs.com/logo.png"}}}</script>
 </head>
 <body>
   <header class="top">
@@ -25,10 +30,45 @@
   <main class="guide">
     <div class="wrap">
       <p class="crumbs"><a href="index.html">Home</a> › Guides</p>
-      <h1>What-If Analysis in Google Sheets</h1>
-      <p class="meta">Guides with worked examples you can follow along with.</p>
-      <p>Excel’s What-If Analysis menu has three tools: Data Table, Goal Seek and Scenario Manager. Google Sheets has none of them built in. Each guide below shows a way to get the same result with formulas alone, and when an add-on saves you the work.</p>
-      <p>Each guide also has a 1-minute video. <a href="https://www.youtube.com/playlist?list=PLQlOrgcQAfWc">Watch all three on YouTube</a>.</p>
+      <h1>What-if analysis in Google Sheets</h1>
+      <p class="meta">Updated December 20, 2026 · 6-minute read</p>
+      <div class="callout"><p><b>Short answer:</b> What-if analysis means changing the inputs of a spreadsheet model to see how the results move. Excel has three tools for it under <i>Data → What-If Analysis</i>: Goal Seek, Data Table and Scenario Manager. Google Sheets has none of them built in, but you can get each one with formulas or with an add-on. This page shows all three on one loan example, and which one to use when.</p></div>
+
+      <p>Here’s the example: a $300,000 loan at 6.5% for 30 years. The monthly payment in B4 is $1,896.20.</p>
+<div class="scroll"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Loan amount</td><td class="n">$300,000.00</td></tr><tr><th>2</th><td>Annual rate</td><td class="n">6.50%</td></tr><tr><th>3</th><td>Years</td><td class="n">30</td></tr><tr><th>4</th><td>Monthly payment</td><td class="f">=PMT(B2/12, B3*12, -B1)</td></tr><tr><th>5</th><td>Total interest</td><td class="f">=B4*B3*12-B1</td></tr></table></div>
+      <p>Each what-if tool asks this model a different question.</p>
+
+      <h2>Which tool answers which question</h2>
+<div class="scroll"><table class="sheet cases"><tr><th>Your question</th><th>Tool</th><th>In Google Sheets</th></tr><tr><td>What loan can I afford for $1,500 a month?</td><td>Goal Seek</td><td>A formula, or an add-on</td></tr><tr><td>What’s my payment at rates from 5% to 8%?</td><td>Data Table</td><td>Copy a formula down, or an add-on</td></tr><tr><td>How do my best and worst cases compare?</td><td>Scenario Manager</td><td>An INDEX switch, or an add-on</td></tr></table></div>
+      <p>All three tools are built into Excel.</p>
+
+      <h2>Goal Seek: work backward from a target</h2>
+      <p>Goal Seek finds the input that gets a formula to the value you want. To find the loan amount that gives a $1,500 payment, you set B4 to 1500 by changing B1. The answer is <b>$237,316</b>.</p>
+      <p>In Google Sheets, loans have a shortcut: <code>=PV(6.5%/12, 30*12, -1500)</code> works backward for you. Most other models, like a break-even price, need a Goal Seek tool that tries values until it hits the target.</p>
+      <p><a href="goal-seek-google-sheets.html">Full guide: How to use Goal Seek in Google Sheets →</a></p>
+
+      <h2>Data Table: see many inputs at once</h2>
+      <p>A data table runs your model once for each input in a list and lays the results side by side. Here’s the payment and total interest at seven rates:</p>
+<div class="scroll"><table class="sheet cases"><tr><th>Rate</th><th>Monthly payment</th><th>Total interest</th></tr><tr><td>5.0%</td><td class="n">$1,610.46</td><td class="n">$279,767</td></tr><tr><td>5.5%</td><td class="n">$1,703.37</td><td class="n">$313,212</td></tr><tr><td>6.0%</td><td class="n">$1,798.65</td><td class="n">$347,515</td></tr><tr><td>6.5%</td><td class="n">$1,896.20</td><td class="n">$382,633</td></tr><tr><td>7.0%</td><td class="n">$1,995.91</td><td class="n">$418,527</td></tr><tr><td>7.5%</td><td class="n">$2,097.64</td><td class="n">$455,152</td></tr><tr><td>8.0%</td><td class="n">$2,201.29</td><td class="n">$492,466</td></tr></table></div>
+      <p>For a simple formula like <code>PMT</code>, you can copy it down a column with each rate. When the result comes from many cells, a data table tool runs the whole model for each rate. A <b>two-variable</b> table adds a second input across the top, such as 15, 20 and 30 years, which is also the quickest way to do <a href="sensitivity-analysis-google-sheets.html">sensitivity analysis</a>.</p>
+      <p><a href="data-table-google-sheets.html">Full guide: How to make a data table in Google Sheets →</a></p>
+
+      <h2>Scenario Manager: compare whole cases</h2>
+      <p>A scenario is a named set of inputs, like “Best case: 5.5%, 15 years” and “Worst case: 7.5%, 30 years”. Scenario Manager switches the model between them and builds a summary that shows every case side by side.</p>
+      <p>In Google Sheets you can build a scenario switch with <code>INDEX</code> and <code>MATCH</code>, or save scenarios with an add-on and get the summary sheet in one click.</p>
+      <p><a href="scenarios-google-sheets.html">Full guide: Scenario Manager in Google Sheets →</a></p>
+
+      <h2>Doing it with What-If Studio</h2>
+      <p>What-If Studio is our add-on that puts all three tools in one sidebar: <i>Extensions → What-If Studio → Open What-If Studio</i>. You point at your cells, click once, and the results land in your sheet. To try it on a ready-made loan model like this one, choose <i>Extensions → What-If Studio → Insert example sheet</i>.</p>
+      <div class="cta">
+        <h3>Try What-If Studio free</h3>
+        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
+        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
+        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+      </div>
+
+      <h2>All guides</h2>
+      <p>Each guide has a worked example you can follow along with, and most have a 1-minute video. <a href="https://www.youtube.com/playlist?list=PLQlOrgcQAfWc">Watch them on YouTube</a>.</p>
       <ul class="related">
         <li><a href="data-table-google-sheets.html">How to make a data table in Google Sheets<span>One- and two-variable tables, like Excel’s What-If Data Table.</span></a></li>
         <li><a href="goal-seek-google-sheets.html">How to use Goal Seek in Google Sheets<span>Work backward from a target: break-even price, loan amount and more.</span></a></li>
@@ -36,11 +76,21 @@
         <li><a href="break-even-analysis-google-sheets.html">Break-even analysis in Google Sheets<span>Break-even units, revenue and price, a profit goal and a break-even chart.</span></a></li>
         <li><a href="sensitivity-analysis-google-sheets.html">Sensitivity analysis in Google Sheets<span>See which inputs move your profit most, with one- and two-variable tables.</span></a></li>
       </ul>
-      <div class="cta">
-        <h3>Try What-If Studio free</h3>
-        <p>Goal Seek is free with no limit, and so are one-variable data tables up to 10 values. Two-variable tables, bigger tables and Scenarios come with Pro ($5 a month or $39 a year).</p>
-        <a class="btn primary" href="https://workspace.google.com/marketplace/app/whatif_studio_data_tables_goal_seek/911410309689">Install free</a>
-        <a class="btn ghost" href="index.html#pricing">See pricing</a>
+
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Does Google Sheets have What-If Analysis?</summary>
+        <p>Not as a menu. Excel’s What-If Analysis tools (Goal Seek, Data Table and Scenario Manager) aren’t built into Google Sheets. You can rebuild each one with formulas, as the guides above show, or add them with an add-on.</p>
+      </details>
+      <details>
+        <summary>Which what-if tool should I use?</summary>
+        <p>Use Goal Seek when you know the result you want and need the input. Use a data table to see one or two inputs across a range of values. Use scenarios to compare a few complete sets of inputs.</p>
+      </details>
+      <details>
+        <summary>Is Google’s “Convert to table” the same as a data table?</summary>
+        <p>No. Convert to table formats a range of data as a table. Excel’s Data Table is a what-if tool that recalculates a model for many inputs. The <a href="data-table-google-sheets.html">data table guide</a> covers both.</p>
+      </details>
       </div>
     </div>
   </main>
